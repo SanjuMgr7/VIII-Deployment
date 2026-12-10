@@ -8,8 +8,7 @@ The library code is in `src/` (by Petri Rantanen, Apache 2.0). I did not change 
 
 I only tested 10 functions. I picked them for an imagined app called BarberBook,
 a booking site for a small barbershop (sign up, choose services, book a time,
-price with VAT, SMS reminder, day view for the barbers). The report with the
-prioritization is returned in eLAB.
+price with VAT, SMS reminder, day view for the barbers). 
 
 ## Tested functions
 
