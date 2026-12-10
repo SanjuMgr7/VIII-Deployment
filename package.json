@@ -1,0 +1,15 @@
+{
+  "name": "viii-deployment",
+  "version": "1.0.0",
+  "description": "Unit tests and CI pipeline for a JavaScript utility library, prioritized for the BarberBook booking app",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/**/*.js\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info \"test/*.test.js\""
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "Apache-2.0"
+}

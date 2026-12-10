@@ -1,0 +1,56 @@
+# CI pipeline for the BarberBook utility library unit tests.
+#
+# When code is pushed (or a pull request is opened) to main, GitHub Actions:
+#   1. checks out the repository
+#   2. installs Node.js 22 and 24 (two jobs, a build matrix)
+#   3. installs the packages with npm ci
+#   4. runs the unit tests with coverage, results are printed in the job log
+#   5. sends lcov.info to Coveralls (only from the Node 24 job)
+#
+# No tokens are stored in the repository. Coveralls accepts the GITHUB_TOKEN
+# that GitHub creates for every workflow run.
+
+name: Unit tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch: # allows starting the workflow by hand from the Actions tab
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node ${{ matrix.node-version }}
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [22.x, 24.x]
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Run unit tests with coverage
+        run: npm run coverage
+
+      - name: Send coverage to Coveralls
+        if: matrix.node-version == '24.x'
+        uses: coverallsapp/github-action@v2
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          file: lcov.info
+          format: lcov

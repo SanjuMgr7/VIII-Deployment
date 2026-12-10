@@ -1,0 +1,22 @@
+# Packages, npm ci installs these again
+node_modules/
+
+# Coverage report, made again on every test run
+lcov.info
+coverage/
+
+# Logs
+*.log
+
+# Environment files and secrets
+.env
+.env.*
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor settings
+.vscode/
+.idea/
